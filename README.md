@@ -6,22 +6,22 @@
 
 **Multi-port · Multi-stream · Loss · Latency · Jitter · Pass / fail**
 
-A multi-port, multi-stream Ethernet traffic generator and network tester for Windows.
+A multi-port, multi-stream Ethernet traffic generator and network tester for Windows and Linux.
 Drive several ports at once, each with its own streams, see every stream's loss, order,
 latency and jitter live — then turn the run into a pass/fail test with a report.
 
-*Formerly the YTS ETH Packet Generator — version 2.0 is a new application, rebuilt from the engine up.*
+*Formerly the YTS ETH Packet Generator — version 2 is a new application, rebuilt from the engine up.*
 
 <br>
 
-[![Download v2.0.0](https://img.shields.io/badge/Download-v2.0.0-0FB89B?style=for-the-badge&logo=windows&logoColor=white)](https://yts-hub.com/packet-generator.html)
-[![Release notes](https://img.shields.io/badge/Release%20notes-2.0.0-6E5DF6?style=for-the-badge)](https://yts-hub.com/packet-generator-release-notes.html)
+[![Download v2.1.0](https://img.shields.io/badge/Download-v2.1.0-0FB89B?style=for-the-badge)](https://yts-hub.com/packet-generator.html)
+[![Release notes](https://img.shields.io/badge/Release%20notes-2.1.0-6E5DF6?style=for-the-badge)](https://yts-hub.com/packet-generator-release-notes.html)
+[![Data sheet](https://img.shields.io/badge/Data%20sheet-2.1.0-F7AB00?style=for-the-badge)](https://yts-hub.com/packet-generator-datasheet.html)
 [![Website](https://img.shields.io/badge/Website-yts--hub.com-40D9EE?style=for-the-badge)](https://yts-hub.com/)
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20%2864--bit%29-0FB89B?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20%7C%20Linux%20x86--64-0FB89B?style=flat-square)
 ![Protocols](https://img.shields.io/badge/protocols-34-6E5DF6?style=flat-square)
-![Installer](https://img.shields.io/badge/installer-2.3%20MB-F7AB00?style=flat-square)
-![Driver](https://img.shields.io/badge/driver-Npcap-40D9EE?style=flat-square)
+![Driver](https://img.shields.io/badge/driver-Npcap%20%7C%20libpcap-40D9EE?style=flat-square)
 
 <br>
 
@@ -43,7 +43,7 @@ transmit time. The receiving port reads the tag back, so the app can tell you no
 arrived, but **whether it arrived intact, in order and on time** — stream by stream, even when
 several streams share one port.
 
-Put two ports of the same PC on either side of a switch, router or firewall and you have a
+Put two ports of the same computer on either side of a switch, router or firewall and you have a
 one-way latency and loss tester with a single clock. No second computer, no hardware tester.
 
 > Download, screenshots and full details:
@@ -51,10 +51,34 @@ one-way latency and loss tester with a single clock. No second computer, no hard
 
 ---
 
-## What's new in 2.0
+## What's new in 2.1
 
-| | 1.x ETH Packet Generator | 2.0 Ethernet Traffic Generator |
+- **Linux.** One installer for Ubuntu, Debian, Fedora, Rocky, AlmaLinux and Red Hat. Choose the
+  desktop setup, or a server setup without any desktop libraries.
+- **Management kept apart from traffic.** On Linux, traffic threads keep off the processors reserved
+  for management, and traffic is refused on the network card the computer is managed through.
+- **Several receive threads per port.** On Linux, a port of 10 Gbps or faster is received by up to
+  16 threads, one for each receive queue of the card.
+- **Ports with names.** Every port has a name of its own, can be moved to another adapter with its
+  streams, flows and tests, and finds its adapter again after it was unplugged.
+- **Destination MAC by ARP.** Learned from the gateway or from the destination itself, also on a VLAN.
+- **Clear statistics** while traffic carries on, and **the whole run on one chart**, for several ports
+  and streams together.
+- **Fuller reports.** HTML, PDF, CSV and JSON all carry the device under test, start and end times,
+  the test setup, charts and notes.
+- **Capture.** The packet list reaches every frame held, and pcapng files can be opened.
+- **More reliable measurement.** Latency criteria in tests are now evaluated, duplicate frames no
+  longer hide lost ones, and counting continues correctly for a run of any length.
+
+Every change, fix and known limit: **[release notes](https://yts-hub.com/packet-generator-release-notes.html)**.
+
+---
+
+## From 1.x to 2
+
+| | 1.x ETH Packet Generator | 2.x Ethernet Traffic Generator |
 |---|---|---|
+| **Systems** | Windows | Windows and Linux |
 | **Ports** | One adapter | Any number, each with a job: send, receive, both, or loopback |
 | **Traffic** | One frame definition | Any number of streams per port, each with its own frame, size, rate and schedule |
 | **Protocols** | Ethernet II, VLAN, IPv4, UDP/TCP/ICMP | 34 protocols and 30 templates, up to VXLAN, Geneve, GTP-U and MPLS |
@@ -63,9 +87,7 @@ one-way latency and loss tester with a single clock. No second computer, no hard
 | **Verdicts** | — | Pass/fail scenarios with criteria, and JSON / CSV / HTML / PDF reports |
 | **Capture** | — | Capture, decode, BPF filter, pcap and pcapng |
 | **Automation** | — | REST API with OpenAPI + bearer token, and a headless CLI for CI |
-| **Installer** | ~65 MB | 2.3 MB |
-
-Full list of changes: **[release notes](https://yts-hub.com/packet-generator-release-notes.html)**.
+| **Installer** | ~65 MB | Windows 2.6 MB, Linux 11.4 MB, app and CLI |
 
 ---
 
@@ -137,7 +159,7 @@ Full list of changes: **[release notes](https://yts-hub.com/packet-generator-rel
 | | |
 |---|---|
 | 🏷️ **VLAN & QoS** | Voice, video and data on their own VLANs and DSCP markings at once — and proof, per stream, of which class kept its latency when the link filled. |
-| 📉 **Throughput & loss** | Ramp a stream through a device and find the rate at which loss starts, with IMIX or fixed sizes, and the recovery time once it stops. |
+| 📉 **Throughput & loss** | Ramp a stream through a device and find the rate at which loss starts, with IMIX or fixed sizes and the whole run on one chart. |
 | 🧱 **Firewall & ACL** | Sweep a subnet, a port range or a protocol list from one stream, and see exactly which flows the policy passed and which it dropped. |
 | 🧪 **Malformed frames** | Override any checksum, length or next-protocol value by hand, or paste the frame in hex — the tests vendors hope you never run. |
 | ✅ **Acceptance runs** | Save the project, give it criteria, and run it the same way on every unit — from the window, a script or CI — with a report to file. |
@@ -147,7 +169,8 @@ Full list of changes: **[release notes](https://yts-hub.com/packet-generator-rel
 ## Automation
 
 The window, the REST server and the command-line runner are peer clients of the same command set,
-so anything you can click, a script can do.
+so anything you can click, a script can do. `ethgen-cli` is installed next to the app on Windows, and
+with both setups on Linux, where it needs `sudo`.
 
 ```text
 ethgen-cli serve --port 8422                        REST API on 127.0.0.1, prints a bearer token
@@ -165,7 +188,38 @@ curl -s http://127.0.0.1:8422/v1/command \
   -d '{"command":"query_stats"}'
 ```
 
-The schema is served unauthenticated at `/v1/openapi.json`.
+The schema is served unauthenticated at `/v1/openapi.json`. The REST API is not encrypted: use it on a
+trusted management network only.
+
+---
+
+## Install on Linux
+
+```bash
+tar xf yts-ethgen-2.1.0-linux.tar
+sudo sh ./yts-ethgen-2.1.0-linux.run
+```
+
+The installer detects the system, installs the right package and adds missing libraries. It asks for
+**Server** (command line and REST API only) or **Desktop** (with the window). `--check` says what would
+be installed and changes nothing; `--uninstall` removes the program.
+
+| System | Server setup | Desktop setup |
+|---|:--:|:--:|
+| Ubuntu 22.04 and newer | Yes | Yes |
+| Debian 12 and newer | Yes | Yes |
+| Fedora | Yes | Yes |
+| Rocky / AlmaLinux / Red Hat 10 | Yes | Needs EPEL |
+| Rocky / AlmaLinux / Red Hat 9 | Yes | No |
+
+Tested on Ubuntu 26.04 under WSL. The others are expected to work from the versions of their libraries
+and have not been tried.
+
+```text
+sudo yts-ethgen                    open the window (desktop setup)
+sudo ethgen-cli info               list the network cards
+sudo ethgen-cli run project.json   run a saved project
+```
 
 ---
 
@@ -224,7 +278,7 @@ clear statistics without restarting traffic · export results as PDF, HTML, CSV 
 
 Flows (streams from one port, received on another) · standard criteria in one click · scenarios
 as steps: start flows, wait, change a rate, stop, evaluate · criteria on received frames, loss,
-throughput of target, rate error, reordering, duplicates, sequence gaps, recovery time, latency
+throughput of target, rate error, reordering, duplicates, sequence gaps, latency
 percentiles and jitter · PASS / FAIL / NOT EVALUATED · JSON, CSV, HTML and A4 PDF reports
 </details>
 
@@ -249,14 +303,16 @@ REST API with OpenAPI schema and bearer-token auth, bound to 127.0.0.1 by defaul
 
 | | |
 |---|---|
-| **OS** | Windows 10 / 11 (64-bit) |
-| **Driver** | [Npcap](https://npcap.com/) — the installer finds it, or offers to download it from npcap.com |
-| **Adapters** | Any wired Ethernet adapter Npcap can open; one or more |
+| **Windows** | Windows 10 / 11 (64-bit) |
+| **Linux** | x86-64, glibc 2.34 or newer · kernel 5.9 or newer for AF_XDP |
+| **Driver** | Windows: [Npcap](https://npcap.com/) — the installer finds it, or offers to download it from npcap.com · Linux: libpcap, AF_PACKET or AF_XDP |
+| **Rights** | Administrator (Windows) or `sudo` (Linux) |
+| **Adapters** | Any wired Ethernet adapter Npcap (Windows) or the system (Linux) can open; one or more |
 | **Protocols** | 34, from Ethernet II to VXLAN and GTP-U · 30 templates |
 | **Measured** | Per stream: loss, reordering, duplicates, one-way latency (min → p99.9), jitter |
-| **Rate ceiling** | ~236,000 frames/s per adapter (Npcap's send path) · 1 GbE line rate from ~600-byte frames |
+| **Rate ceiling** | Windows: ~236,000 frames/s per adapter (Npcap's send path) · 1 GbE line rate from ~600-byte frames |
 | **Automation** | REST + OpenAPI, bearer token · `ethgen-cli` · JSON, CSV, HTML, PDF reports |
-| **Installer** | 2.3 MB, zipped setup · installs to `C:\Program Files (x86)\YTS Ethernet Traffic Generator` |
+| **Installer** | Windows: 2.6 MB, zipped setup · Linux: 11.4 MB, one `.tar` for all supported systems · both include the app, `yts-ethgen`, and `ethgen-cli` · not digitally signed |
 | **Licence** | Currently free for personal and commercial use |
 
 ---
@@ -265,11 +321,15 @@ REST API with OpenAPI schema and bearer-token auth, bound to 127.0.0.1 by defaul
 
 <div align="center">
 
-### [⬇ Get the Ethernet Traffic Generator v2.0.0](https://yts-hub.com/packet-generator.html)
+### [⬇ Get the Ethernet Traffic Generator v2.1.0](https://yts-hub.com/packet-generator.html)
 
-**https://yts-hub.com/packet-generator.html**
+**Windows 10 / 11 (64-bit) · Linux x86-64**
 
-The installer, release notes and full product details are on the product page.
+**[Product page](https://yts-hub.com/packet-generator.html)** ·
+**[Data sheet](https://yts-hub.com/packet-generator-datasheet.html)** ·
+**[Latest release on GitHub](https://github.com/YTS-HUB/YTS-ETH-Packet-Generator/releases/latest)**
+
+The same files are on the product page and in the GitHub release, which also lists their SHA-256.
 
 </div>
 
@@ -311,6 +371,8 @@ port.
 
 On Windows the limit is Npcap's send path: about 236,000 frames per second per adapter. That is
 1 Gbit/s line rate from frames of about 600 bytes upward; smaller frames are limited by frame rate.
+On Linux it sends through AF_XDP or AF_PACKET; those rates are estimates so far, not measurements on
+a network card, and the [data sheet](https://yts-hub.com/packet-generator-datasheet.html) marks them as such.
 The Capability screen shows the figure for your adapter and says in advance whether a rate you ask
 for will fit.
 </details>
@@ -318,7 +380,7 @@ for will fit.
 <details>
 <summary><b>Do I need a second computer or a hardware tester?</b></summary>
 
-No. Put two ports of the same PC on either side of the device under test and it measures one-way
+No. Put two ports of the same computer on either side of the device under test and it measures one-way
 latency with one clock. Local loopback checks a setup with no cable at all, and remote loopback
 turns a port into a reflector.
 </details>
@@ -333,17 +395,19 @@ frames, so results over Wi-Fi are not representative.
 <details>
 <summary><b>What does it need to run?</b></summary>
 
-Windows 10 or 11, 64-bit, and Npcap. The installer finds Npcap or offers to download it from
-npcap.com. Run the app as administrator if your Npcap installation restricts adapter access to
-administrators.
+On Windows: Windows 10 or 11, 64-bit, Npcap and administrator rights. The installer finds Npcap or
+offers to download it from npcap.com. On Linux: an x86-64 processor, glibc 2.34 or newer, libpcap and
+administrator rights (`sudo`); AF_XDP needs kernel 5.9 or newer. See
+[Install on Linux](#install-on-linux) for the supported systems.
 </details>
 
 <details>
 <summary><b>Is the source code here?</b></summary>
 
 No — this repository is the public home for documentation, screenshots and issue reports. The
-application itself is a closed-source Windows tool distributed from
-[yts-hub.com](https://yts-hub.com/packet-generator.html).
+application itself is closed source, distributed from
+[yts-hub.com](https://yts-hub.com/packet-generator.html) and in this repository's
+[releases](https://github.com/YTS-HUB/YTS-ETH-Packet-Generator/releases/latest).
 </details>
 
 ---
@@ -352,7 +416,7 @@ application itself is a closed-source Windows tool distributed from
 
 | | |
 |---|---|
-| 🖥 **[YTS Terminal Manager](https://yts-hub.com/terminal-manager.html)** | SSH, Telnet, Serial, SFTP, FTP, SCP and RDP in one Windows app — with a built-in AI assistant, Python automation and an embedded server stack. |
+| 🖥 **[YTS Terminal Manager](https://yts-hub.com/terminal-manager.html)** | SSH, Telnet, Serial, SFTP, FTP, SCP and RDP in one app — with a built-in AI assistant, Python automation and an embedded server stack. |
 | 🔌 **[Serial Traffic Generator](https://yts-hub.com/serial-generator.html)** | Stress-test RS-232/RS-485 links with patterns, error injection and a visual comparator. |
 
 ---
@@ -361,7 +425,7 @@ application itself is a closed-source Windows tool distributed from
 
 **[yts-hub.com](https://yts-hub.com/)** · *Master the Network*
 
-Professional network tools for Windows. Built by an engineer, for engineers.
+Professional network tools. Built by an engineer, for engineers.
 
 Questions or bugs? [Open an issue](../../issues) or use the
 [contact page](https://yts-hub.com/contact.html).
