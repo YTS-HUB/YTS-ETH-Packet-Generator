@@ -364,7 +364,7 @@ through a built-in SSH tunnel or directly · projects saved as one file (1.x con
 
 **[Product page](https://yts-hub.com/packet-generator.html)** ·
 **[Data sheet](https://yts-hub.com/packet-generator-datasheet.html)** ·
-**[Latest release on GitHub](https://github.com/YTS-HUB/YTS-ETH-Packet-Generator/releases/latest)**
+**[Latest release on GitHub](https://github.com/YTS-HUB/YTS-Ethernet-Traffic-Generator/releases/latest)**
 
 The same files are on the product page and in the GitHub release, which also lists their SHA-256.
 
@@ -453,7 +453,7 @@ administrator rights (`sudo`); AF_XDP needs kernel 5.9 or newer. See
 No — this repository is the public home for documentation, screenshots and issue reports. The
 application itself is closed source, distributed from
 [yts-hub.com](https://yts-hub.com/packet-generator.html) and in this repository's
-[releases](https://github.com/YTS-HUB/YTS-ETH-Packet-Generator/releases/latest).
+[releases](https://github.com/YTS-HUB/YTS-Ethernet-Traffic-Generator/releases/latest).
 </details>
 
 ---
