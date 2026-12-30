@@ -14,9 +14,9 @@ latency and jitter live — then turn the run into a pass/fail test with a repor
 
 <br>
 
-[![Download v2.1.0](https://img.shields.io/badge/Download-v2.1.0-0FB89B?style=for-the-badge)](https://yts-hub.com/packet-generator.html)
-[![Release notes](https://img.shields.io/badge/Release%20notes-2.1.0-6E5DF6?style=for-the-badge)](https://yts-hub.com/packet-generator-release-notes.html)
-[![Data sheet](https://img.shields.io/badge/Data%20sheet-2.1.0-F7AB00?style=for-the-badge)](https://yts-hub.com/packet-generator-datasheet.html)
+[![Download v2.2.0](https://img.shields.io/badge/Download-v2.2.0-0FB89B?style=for-the-badge)](https://yts-hub.com/packet-generator.html)
+[![Release notes](https://img.shields.io/badge/Release%20notes-2.2.0-6E5DF6?style=for-the-badge)](https://yts-hub.com/packet-generator-release-notes.html)
+[![Data sheet](https://img.shields.io/badge/Data%20sheet-2.2.0-F7AB00?style=for-the-badge)](https://yts-hub.com/packet-generator-datasheet.html)
 [![Website](https://img.shields.io/badge/Website-yts--hub.com-40D9EE?style=for-the-badge)](https://yts-hub.com/)
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20%7C%20Linux%20x86--64-0FB89B?style=flat-square)
@@ -51,24 +51,22 @@ one-way latency and loss tester with a single clock. No second computer, no hard
 
 ---
 
-## What's new in 2.1
+## What's new in 2.2
 
-- **Linux.** One installer for Ubuntu, Debian, Fedora, Rocky, AlmaLinux and Red Hat. Choose the
-  desktop setup, or a server setup without any desktop libraries.
-- **Management kept apart from traffic.** On Linux, traffic threads keep off the processors reserved
-  for management, and traffic is refused on the network card the computer is managed through.
-- **Several receive threads per port.** On Linux, a port of 10 Gbps or faster is received by up to
-  16 threads, one for each receive queue of the card.
-- **Ports with names.** Every port has a name of its own, can be moved to another adapter with its
-  streams, flows and tests, and finds its adapter again after it was unplugged.
-- **Destination MAC by ARP.** Learned from the gateway or from the destination itself, also on a VLAN.
-- **Clear statistics** while traffic carries on, and **the whole run on one chart**, for several ports
-  and streams together.
-- **Fuller reports.** HTML, PDF, CSV and JSON all carry the device under test, start and end times,
-  the test setup, charts and notes.
-- **Capture.** The packet list reaches every frame held, and pcapng files can be opened.
-- **More reliable measurement.** Latency criteria in tests are now evaluated, duplicate frames no
-  longer hide lost ones, and counting continues correctly for a run of any length.
+- **Control a server from your own computer.** Click the computer's name at the top left of the window
+  and connect to a server that runs `sudo ethgen-cli serve`. All screens then show and control that
+  server. See [Control a server](#control-a-server).
+- **SSH tunnel built in.** The window opens the tunnel itself, opens it again if it drops, and closes it.
+  It takes an SSH key or a password, and never saves the password.
+- **Traffic outlives the connection.** If the connection or the login is lost, traffic on the server keeps
+  running and the window connects again by itself. The run time shown is the server's own.
+- **The access token is entered once** and then remembered, encrypted for your login on Windows.
+- **A server keeps its ports and streams** from one start to the next. Nothing sends until you start it.
+- **License agreement.** Installing now asks you to accept it. Scripts need `--accept-license`.
+- **Fixes.** `sudo yts-ethgen` opens its window over SSH with X11 forwarding, and `ethgen-cli serve`
+  started in an SSH login recognises the network card it is managed through.
+
+New in 2.1: Linux, named ports, destination MAC by ARP, the whole run on one chart and fuller reports.
 
 Every change, fix and known limit: **[release notes](https://yts-hub.com/packet-generator-release-notes.html)**.
 
@@ -87,7 +85,8 @@ Every change, fix and known limit: **[release notes](https://yts-hub.com/packet-
 | **Verdicts** | — | Pass/fail scenarios with criteria, and JSON / CSV / HTML / PDF reports |
 | **Capture** | — | Capture, decode, BPF filter, pcap and pcapng |
 | **Automation** | — | REST API with OpenAPI + bearer token, and a headless CLI for CI |
-| **Installer** | ~65 MB | Windows 2.6 MB, Linux 11.4 MB, app and CLI |
+| **Remote control** | — | The window controls a server elsewhere, through an SSH tunnel it opens itself |
+| **Installer** | ~65 MB | Windows 2.9 MB, Linux 12.6 MB, app and CLI |
 
 ---
 
@@ -103,6 +102,7 @@ Every change, fix and known limit: **[release notes](https://yts-hub.com/packet-
 | 🔎 **Capture & decode** | Capture on any port, decode any frame layer by layer with its hex, export pcap, import pcap or pcapng. |
 | 🙋 **Stand in for hosts** | Learn a gateway's MAC by ARP before sending, and answer ARP and ping on behalf of a stream's address. |
 | ⌘ **Automation** | Everything the window does is one command — served over REST, and runnable headless from `ethgen-cli`. |
+| 🖧 **Remote control** | Leave the server in the lab and work from your own PC. The same window controls its ports, streams, tests and captures over SSH. |
 
 ---
 
@@ -166,6 +166,33 @@ Every change, fix and known limit: **[release notes](https://yts-hub.com/packet-
 
 ---
 
+## Control a server
+
+The window you use locally can control another computer. The traffic runs on the server; only the controls
+and the results travel to you.
+
+1. On the server, run `sudo ethgen-cli serve`. It prints an access token. No desktop is needed.
+2. In the application, click **This PC** at the top left. Enter the server's address and your SSH login,
+   and paste the token.
+3. The first time, compare the server's SSH key with the one shown, then trust it.
+
+<table>
+<tr>
+<td width="50%"><img alt="Control another computer panel — server address, SSH login and password, the command that starts the server, and the field for its access token" src="screenshot/ethgen-remote-connect.png"></td>
+<td width="50%"><img alt="Run screen of a controlled server — three streams at 225 Mbps with no loss, average delay, delay variation and the server's own run time" src="screenshot/ethgen-remote-run.png"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Connect</b> · the server's address, your SSH login and the token it printed</sub></td>
+<td align="center"><sub><b>Live results</b> · rate, loss, delay and order from the server</sub></td>
+</tr>
+</table>
+
+Install 2.2.0 on both computers. The tunnel needs the `ssh` program on your own computer, which Windows 10
+and 11 normally have. More, including servers that run Windows:
+**[remote control on the product page](https://yts-hub.com/packet-generator.html#remote)**.
+
+---
+
 ## Automation
 
 The window, the REST server and the command-line runner are peer clients of the same command set,
@@ -188,21 +215,28 @@ curl -s http://127.0.0.1:8422/v1/command \
   -d '{"command":"query_stats"}'
 ```
 
-The schema is served unauthenticated at `/v1/openapi.json`. The REST API is not encrypted: use it on a
-trusted management network only.
+The schema is served unauthenticated at `/v1/openapi.json`. The REST API is not encrypted: use an
+SSH tunnel, or a trusted management network only.
 
 ---
 
 ## Install on Linux
 
 ```bash
-tar xf yts-ethgen-2.1.0-linux.tar
-sudo sh ./yts-ethgen-2.1.0-linux.run
+tar xf yts-ethgen-2.2.0-linux.tar
+sudo sh ./yts-ethgen-2.2.0-linux.run
 ```
 
 The installer detects the system, installs the right package and adds missing libraries. It asks for
-**Server** (command line and REST API only) or **Desktop** (with the window). `--check` says what would
-be installed and changes nothing; `--uninstall` removes the program.
+**Server** (command line and REST API only) or **Desktop** (with the window), and shows the license
+agreement to accept. `--check` says what would be installed and changes nothing; `--uninstall` removes
+the program.
+
+To install from a script, read the agreement first (`--license` shows it), then:
+
+```bash
+sudo sh ./yts-ethgen-2.2.0-linux.run --server --accept-license
+```
 
 | System | Server setup | Desktop setup |
 |---|:--:|:--:|
@@ -212,13 +246,14 @@ be installed and changes nothing; `--uninstall` removes the program.
 | Rocky / AlmaLinux / Red Hat 10 | Yes | Needs EPEL |
 | Rocky / AlmaLinux / Red Hat 9 | Yes | No |
 
-Tested on Ubuntu 26.04 under WSL. The others are expected to work from the versions of their libraries
-and have not been tried.
+Tested on Ubuntu under WSL: the server setup of 2.2.0 on 22.04, the desktop setup of 2.1.0 on 26.04. The
+others are expected to work from the versions of their libraries and have not been tried.
 
 ```text
 sudo yts-ethgen                    open the window (desktop setup)
 sudo ethgen-cli info               list the network cards
 sudo ethgen-cli run project.json   run a saved project
+sudo ethgen-cli serve              let another computer control it
 ```
 
 ---
@@ -290,10 +325,11 @@ decode with hex · conversations · export pcap · import pcap and pcapng
 </details>
 
 <details>
-<summary><b>Automation & application</b></summary>
+<summary><b>Automation, remote control & application</b></summary>
 
 REST API with OpenAPI schema and bearer-token auth, bound to 127.0.0.1 by default · headless
-`ethgen-cli` with CI-friendly exit codes · projects saved as one file (1.x configurations migrated)
+`ethgen-cli` with CI-friendly exit codes · control a server that runs `ethgen-cli serve` from the window,
+through a built-in SSH tunnel or directly · projects saved as one file (1.x configurations migrated)
 · keeps the PC and display awake while traffic runs · update check at start
 </details>
 
@@ -312,7 +348,8 @@ REST API with OpenAPI schema and bearer-token auth, bound to 127.0.0.1 by defaul
 | **Measured** | Per stream: loss, reordering, duplicates, one-way latency (min → p99.9), jitter |
 | **Rate ceiling** | Windows: ~236,000 frames/s per adapter (Npcap's send path) · 1 GbE line rate from ~600-byte frames |
 | **Automation** | REST + OpenAPI, bearer token · `ethgen-cli` · JSON, CSV, HTML, PDF reports |
-| **Installer** | Windows: 2.6 MB, zipped setup · Linux: 11.4 MB, one `.tar` for all supported systems · both include the app, `yts-ethgen`, and `ethgen-cli` · not digitally signed |
+| **Remote control** | Window on Windows or Linux → server running `ethgen-cli serve`, through an SSH tunnel · same version on both |
+| **Installer** | Windows: 2.9 MB, zipped setup · Linux: 12.6 MB, one `.tar` for all supported systems · both include the app, `yts-ethgen`, and `ethgen-cli` · not digitally signed |
 | **Licence** | Currently free for personal and commercial use |
 
 ---
@@ -321,7 +358,7 @@ REST API with OpenAPI schema and bearer-token auth, bound to 127.0.0.1 by defaul
 
 <div align="center">
 
-### [⬇ Get the Ethernet Traffic Generator v2.1.0](https://yts-hub.com/packet-generator.html)
+### [⬇ Get the Ethernet Traffic Generator v2.2.0](https://yts-hub.com/packet-generator.html)
 
 **Windows 10 / 11 (64-bit) · Linux x86-64**
 
@@ -383,6 +420,15 @@ for will fit.
 No. Put two ports of the same computer on either side of the device under test and it measures one-way
 latency with one clock. Local loopback checks a setup with no cable at all, and remote loopback
 turns a port into a reflector.
+</details>
+
+<details>
+<summary><b>Can I control a server from my own PC?</b></summary>
+
+Yes, since version 2.2. Run `ethgen-cli serve` on the server and connect to it from the window on your own
+PC, on Windows or Linux. The application opens the SSH tunnel itself. The ports and the traffic are the
+server's, and traffic there keeps running if the connection is lost. Install the same version on both
+computers. See [Control a server](#control-a-server).
 </details>
 
 <details>
